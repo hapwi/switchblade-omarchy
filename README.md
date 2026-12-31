@@ -57,3 +57,9 @@ In the local profile, **Update Omarchy Plugin** uses the checkout’s `update` s
 ## License
 
 [MIT](LICENSE). An independent community extension for Omarchy and Switchblade.
+
+## Contributing
+
+The [GitHub repository](https://github.com/hapwi/switchblade-omarchy) is the release upstream. [TanStack Source](https://source.tanstack.com/@hapwi/omarchy-switchblade) follows GitHub’s main branch through GitHub sync. To use the local profile with its updater, clone the synced repository with `src repo clone hapwi/omarchy-switchblade`.
+
+The install command follows GitHub releases. After changing commands, validate the manifest and attach the standalone `switchblade.toml` to the new release. A push to main alone does not change what the installer downloads.

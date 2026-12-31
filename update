@@ -12,7 +12,7 @@ fi
 if [[ ${1:-} == --confirm ]]; then
   printf '\n  Switchblade  /  Omarchy plugin\n\n'
   printf '  Local revision  %s\n' "$(git rev-parse --short HEAD)"
-  printf '  Source  hapwi/switchblade-omarchy · main\n\n'
+  printf '  Source  hapwi/omarchy-switchblade · main\n\n'
   printf '  This pulls the latest plugin, accepts its permissions and restarts Switchblade.\n'
   printf '  Your OS and Switchblade application stay unchanged.\n\n'
   gum confirm "Update the Omarchy plugin?" || exit 130
