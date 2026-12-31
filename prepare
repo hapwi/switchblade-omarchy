@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Build a local Switchblade extension from this checkout and installed themes."""
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+repo = Path(__file__).resolve().parent
+home = Path.home()
+dest = Path(os.environ.get("XDG_DATA_HOME") or home / ".local/share") / "switchblade/omarchy"
+app = shutil.which("switchblade") or home / "Applications/Switchblade.AppImage"
+if not os.access(app, os.X_OK):
+    raise SystemExit("Put switchblade on PATH or install ~/Applications/Switchblade.AppImage.")
+if not shutil.which("omarchy"):
+    raise SystemExit("Run this from an Omarchy session.")
+
+def local_args(match):
+    args = json.loads(match[1])
+    if args[0] == "switchblade" and args[1] == "open":
+        category = args[2].split("q=")[1].split("%")[0]
+        args = [str(dest / "browse"), category]
+    elif args[0] == "omarchy-theme-switcher":
+        args = [str(dest / "browse"), "Theme"]
+    elif args[0] == "switchblade":
+        args[0] = str(app)
+    else:
+        if args[1:3] == ["switchblade", "ext"]:
+            args = ["xdg-terminal-exec", str(repo / "update"), "--confirm"]
+        elif args[-1] == "learn.keybindings":
+            args = [str(dest / "keys")]
+        args.insert(0, str(dest / "launch"))
+    return "argv = " + json.dumps(args, ensure_ascii=False)
+
+
+text = (repo / "switchblade.toml").read_text()
+text = re.sub(r"^argv = (.*)$", local_args, text, flags=re.M)
+themes = subprocess.check_output(["omarchy", "theme", "list"], text=True)
+seen = set()
+for title in themes.splitlines():
+    slug = re.sub("[^a-z0-9]+", "-", title.lower()).strip("-")
+    if not slug or slug in seen or not re.fullmatch(r"[\w .-]+", title):
+        continue
+    seen.add(slug)
+    args = [str(dest / "launch"), "/usr/share/omarchy/bin/omarchy-theme-set", title]
+    text += f'''
+[[commands]]
+name = "theme-{slug}"
+title = {json.dumps(title, ensure_ascii=False)}
+keywords = ["Theme ›"]
+icon = "paintpalette"
+argv = {json.dumps(args, ensure_ascii=False)}
+'''
+
+dest.mkdir(parents=True, exist_ok=True)
+with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+    stage = Path(tmp)
+    (stage / "switchblade.toml").write_text(text)
+    subprocess.run([app, "ext", "validate", stage], check=True)
+    for helper in ("launch", "browse", "keys"):
+        shutil.copy2(repo / helper, stage / helper)
+    (stage / "switchblade").symlink_to(Path(app).absolute())
+    for entry in stage.iterdir():
+        entry.replace(dest / entry.name)
+print(f"Prepared {dest}")

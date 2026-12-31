@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+# The desktop session does not load the interactive shell paths for src and Node.
+export PATH="$HOME/.source/bin:$HOME/.local/share/vite-plus/bin:$PATH"
+cd "$(dirname "$(realpath "$0")")"
+app=$(command -v switchblade || echo "$HOME/Applications/Switchblade.AppImage")
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/switchblade/omarchy"
+if [[ $(git branch --show-current) != main || -n $(git status --porcelain) ]]; then
+  echo "Switch to a clean main branch before updating." >&2
+  exit 1
+fi
+if [[ ${1:-} == --confirm ]]; then
+  printf '\n  Switchblade  /  Omarchy plugin\n\n'
+  printf '  Local revision  %s\n' "$(git rev-parse --short HEAD)"
+  printf '  Source  hapwi/switchblade-omarchy · main\n\n'
+  printf '  This pulls the latest plugin, accepts its permissions and restarts Switchblade.\n'
+  printf '  Your OS and Switchblade application stay unchanged.\n\n'
+  gum confirm "Update the Omarchy plugin?" || exit 130
+fi
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=pull.ff GIT_CONFIG_VALUE_0=only src pull
+backup=$(mktemp -d "${dir}-backup.XXXXXXXX")
+echo "Backup saved to $backup"
+cp -p "$dir"/{browse,keys,launch,switchblade.toml} "$backup/"
+installed="${XDG_CONFIG_HOME:-$HOME/.config}/switchblade/extensions/omarchy/switchblade.toml"
+if [[ -f $installed ]]; then cp -p "$installed" "$backup/installed.toml"; fi
+./prepare
+"$app" ext install "$dir" --yes | tail -n 1
+cmp "$dir/switchblade.toml" "$installed"
+if "$app" status | jq -e '.data.running' >/dev/null; then
+  "$app" quit
+  for i in {1..50}; do
+    [[ -S "${dir%/*}/control.sock" ]] || break
+    sleep .1
+  done
+  systemd-run --user --quiet --collect "$app" --hidden
+fi
+printf '\nOmarchy plugin installed · %s\n' "$(git rev-parse --short HEAD)"

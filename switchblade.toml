@@ -1,0 +1,351 @@
+schema = 1
+slug = "omarchy"
+title = "Omarchy"
+
+[[commands]]
+name = "update-update-system"
+title = "Update System"
+keywords = ["Menu ›"]
+icon = "arrow.clockwise"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update"]
+
+[[commands]]
+name = "update-plugin"
+title = "Update Omarchy Plugin"
+icon = "puzzlepiece.extension.fill"
+argv = ["xdg-terminal-exec", "switchblade", "ext", "install", "github:hapwi/switchblade-omarchy"]
+
+[[commands]]
+name = "appearance"
+title = "Appearance"
+keywords = ["Menu ›"]
+icon = "paintpalette"
+argv = ["switchblade", "open", "switchblade://search?q=Appearance%20%E2%80%BA"]
+
+[[commands]]
+name = "background-next-background"
+title = "Next Background"
+keywords = ["Background ›"]
+icon = "photo"
+argv = ["/usr/share/omarchy/bin/omarchy-theme-bg-next"]
+
+[[commands]]
+name = "background-open-background-folder"
+title = "Open Background Folder"
+keywords = ["Background ›"]
+icon = "folder"
+argv = ["/usr/share/omarchy/bin/omarchy-theme-bg-install"]
+
+[[commands]]
+name = "background"
+title = "Background"
+keywords = ["Menu ›", "Appearance ›"]
+icon = "photo"
+argv = ["switchblade", "open", "switchblade://search?q=Background%20%E2%80%BA"]
+
+[[commands]]
+name = "capture"
+title = "Capture"
+keywords = ["Menu ›", "Trigger ›"]
+icon = "camera.viewfinder"
+argv = ["switchblade", "open", "switchblade://search?q=Capture%20%E2%80%BA"]
+
+[[commands]]
+name = "hardware"
+title = "Hardware"
+keywords = ["Menu ›", "Trigger ›"]
+icon = "cpu"
+argv = ["switchblade", "open", "switchblade://search?q=Hardware%20%E2%80%BA"]
+
+[[commands]]
+name = "install"
+title = "Install"
+keywords = ["Menu ›"]
+icon = "arrow.down.circle"
+argv = ["switchblade", "open", "switchblade://search?q=Install%20%E2%80%BA"]
+
+[[commands]]
+name = "learn-manual"
+title = "Omarchy Manual"
+keywords = ["Learn ›"]
+icon = "book"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-manual"]
+
+[[commands]]
+name = "learn"
+title = "Learn"
+keywords = ["Menu ›"]
+icon = "book"
+argv = ["switchblade", "open", "switchblade://search?q=Learn%20%E2%80%BA"]
+
+[[commands]]
+name = "menu"
+title = "Omarchy Menu"
+icon = "list.bullet"
+argv = ["switchblade", "open", "switchblade://search?q=Menu%20%E2%80%BA"]
+
+[[commands]]
+name = "remove"
+title = "Remove"
+keywords = ["Menu ›"]
+icon = "trash"
+argv = ["switchblade", "open", "switchblade://search?q=Remove%20%E2%80%BA"]
+
+[[commands]]
+name = "setup"
+title = "Setup"
+keywords = ["Menu ›"]
+icon = "gearshape"
+argv = ["switchblade", "open", "switchblade://search?q=Setup%20%E2%80%BA"]
+
+[[commands]]
+name = "system-about"
+title = "About"
+keywords = ["System ›"]
+icon = "questionmark.bubble"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-about"]
+
+[[commands]]
+name = "system-lock-screen"
+title = "Lock Screen"
+keywords = ["System ›"]
+icon = "lock.fill"
+argv = ["/usr/share/omarchy/bin/omarchy-system-lock"]
+
+[[commands]]
+name = "system-screensaver"
+title = "Screensaver"
+keywords = ["System ›"]
+icon = "display"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-screensaver", "force"]
+
+[[commands]]
+name = "system"
+title = "System"
+keywords = ["Menu ›"]
+icon = "power"
+argv = ["switchblade", "open", "switchblade://search?q=System%20%E2%80%BA"]
+
+[[commands]]
+name = "theme"
+title = "Theme"
+keywords = ["Menu ›", "Appearance ›"]
+icon = "paintpalette"
+argv = ["omarchy-theme-switcher"]
+
+[[commands]]
+name = "toggle"
+title = "Toggle"
+keywords = ["Menu ›", "Trigger ›"]
+icon = "slider.horizontal.3"
+argv = ["switchblade", "open", "switchblade://search?q=Toggle%20%E2%80%BA"]
+
+[[commands]]
+name = "trigger"
+title = "Trigger"
+keywords = ["Menu ›"]
+icon = "bolt.fill"
+argv = ["switchblade", "open", "switchblade://search?q=Trigger%20%E2%80%BA"]
+
+[[commands]]
+name = "update"
+title = "Maintenance"
+keywords = ["Menu ›"]
+icon = "wrench.and.screwdriver"
+argv = ["switchblade", "open", "switchblade://search?q=Maintenance%20%E2%80%BA"]
+
+[[commands]]
+name = "learn-keybindings"
+title = "Keybindings"
+keywords = ["Learn ›"]
+icon = "keyboard"
+argv = ["omarchy-menu", "summon", "learn.keybindings"]
+
+[[commands]]
+name = "learn-hyprland-wiki"
+title = "Hyprland Wiki"
+keywords = ["Learn ›"]
+icon = "book"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-webapp", "https://wiki.hypr.land/"]
+
+[[commands]]
+name = "setup-config"
+title = "Edit Configuration"
+keywords = ["Setup ›", "Hyprland", "Input", "Keybindings"]
+icon = "gearshape"
+argv = ["omarchy-menu", "summon", "setup.config"]
+
+[[commands]]
+name = "setup-git"
+title = "Set Up Git"
+keywords = ["Setup ›"]
+icon = "arrow.triangle.branch"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-setup-git"]
+
+[[commands]]
+name = "install-package"
+title = "Install Package"
+keywords = ["Install ›"]
+icon = "shippingbox"
+argv = ["/usr/bin/xdg-terminal-exec", "omarchy-pkg-install"]
+
+[[commands]]
+name = "install-aur-package"
+title = "Install AUR Package"
+keywords = ["Install ›"]
+icon = "shippingbox"
+argv = ["/usr/bin/xdg-terminal-exec", "omarchy-pkg-aur-install"]
+
+[[commands]]
+name = "install-web-app"
+title = "Install Web App"
+keywords = ["Install ›"]
+icon = "globe"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-webapp-install"]
+
+[[commands]]
+name = "remove-package"
+title = "Remove Package"
+keywords = ["Remove ›"]
+icon = "trash"
+argv = ["/usr/bin/xdg-terminal-exec", "omarchy-pkg-remove"]
+
+[[commands]]
+name = "capture-screenshot"
+title = "Screenshot"
+keywords = ["Capture ›"]
+icon = "camera.viewfinder"
+argv = ["/usr/share/omarchy/bin/omarchy-capture-screenshot"]
+
+[[commands]]
+name = "capture-text"
+title = "Capture Text"
+keywords = ["Capture ›"]
+icon = "text.viewfinder"
+argv = ["/usr/share/omarchy/bin/omarchy-capture-text"]
+
+[[commands]]
+name = "capture-qr-code"
+title = "Capture QR Code"
+keywords = ["Capture ›"]
+icon = "qrcode.viewfinder"
+argv = ["/usr/share/omarchy/bin/omarchy-capture-qr"]
+
+[[commands]]
+name = "capture-pick-color"
+title = "Pick Color"
+keywords = ["Capture ›"]
+icon = "eyedropper.halffull"
+argv = ["/usr/bin/hyprpicker", "-a"]
+
+[[commands]]
+name = "update-firmware"
+title = "Update Firmware"
+keywords = ["Maintenance ›"]
+icon = "cpu"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update-firmware"]
+
+[[commands]]
+name = "update-time"
+title = "Update Time"
+keywords = ["Maintenance ›"]
+icon = "clock"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update-time"]
+
+[[commands]]
+name = "update-restart-shell"
+title = "Restart Shell"
+keywords = ["Maintenance ›"]
+icon = "arrow.clockwise"
+argv = ["/usr/share/omarchy/bin/omarchy-restart-shell"]
+
+[[commands]]
+name = "update-restart-hardware"
+title = "Restart Hardware"
+keywords = ["Maintenance ›"]
+icon = "cpu"
+argv = ["switchblade", "open", "switchblade://search?q=Hardware%20%E2%80%BA"]
+
+[[commands]]
+name = "update-restart-browser"
+title = "Restart Browser"
+keywords = ["Maintenance ›"]
+icon = "globe"
+argv = ["/usr/share/omarchy/bin/omarchy-restart-browser"]
+
+[[commands]]
+name = "trigger-clipboard"
+title = "Clipboard"
+keywords = ["Trigger ›"]
+icon = "doc.on.clipboard"
+argv = ["switchblade", "mode", "clipboard", "--reveal"]
+
+[[commands]]
+name = "trigger-emoji"
+title = "Emoji"
+keywords = ["Trigger ›"]
+icon = "face.smiling"
+argv = ["switchblade", "mode", "emoji", "--reveal"]
+
+[[commands]]
+name = "toggle-animations"
+title = "Toggle Animations"
+keywords = ["Toggle ›"]
+icon = "wand.and.stars"
+argv = ["/usr/share/omarchy/bin/omarchy-toggle-animations"]
+
+[[commands]]
+name = "toggle-bar"
+title = "Toggle Bar"
+keywords = ["Toggle ›"]
+icon = "menubar.rectangle"
+argv = ["/usr/share/omarchy/bin/omarchy-toggle-bar"]
+
+[[commands]]
+name = "toggle-nightlight"
+title = "Toggle Nightlight"
+keywords = ["Toggle ›"]
+icon = "moon.fill"
+argv = ["/usr/share/omarchy/bin/omarchy-toggle-nightlight"]
+
+[[commands]]
+name = "toggle-idle"
+title = "Toggle Idle"
+keywords = ["Toggle ›"]
+icon = "clock"
+argv = ["/usr/share/omarchy/bin/omarchy-toggle-idle"]
+
+[[commands]]
+name = "toggle-notification-silencing"
+title = "Toggle Notification Silencing"
+keywords = ["Toggle ›"]
+icon = "bell.badge.fill"
+argv = ["/usr/share/omarchy/bin/omarchy-toggle-notification-silencing"]
+
+[[commands]]
+name = "toggle-screensaver"
+title = "Toggle Screensaver"
+keywords = ["Toggle ›"]
+icon = "display"
+argv = ["/usr/share/omarchy/bin/omarchy-toggle-screensaver"]
+
+[[commands]]
+name = "hardware-restart-audio"
+title = "Restart Audio"
+keywords = ["Hardware ›"]
+icon = "speaker.wave.2"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-audio"]
+
+[[commands]]
+name = "hardware-restart-bluetooth"
+title = "Restart Bluetooth"
+keywords = ["Hardware ›"]
+icon = "wifi"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-bluetooth"]
+
+[[commands]]
+name = "hardware-restart-wifi"
+title = "Restart Wi-Fi"
+keywords = ["Hardware ›"]
+icon = "wifi"
+argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-wifi"]

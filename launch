@@ -1,0 +1,4 @@
+#!/bin/sh
+# Dismiss only the panel, leaving the resident launcher available.
+"$(dirname "$0")/switchblade" hide
+exec "$@"
