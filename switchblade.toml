@@ -7,13 +7,13 @@ name = "update-update-system"
 title = "Update System"
 keywords = ["Menu ›"]
 icon = "arrow.clockwise"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update"]
 
 [[commands]]
 name = "update-plugin"
 title = "Update Omarchy Plugin"
 icon = "puzzlepiece.extension.fill"
-argv = ["xdg-terminal-exec", "switchblade", "ext", "install", "github:hapwi/switchblade-omarchy"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "xdg-terminal-exec", "switchblade", "ext", "install", "github:hapwi/switchblade-omarchy"]
 
 [[commands]]
 name = "appearance"
@@ -34,7 +34,7 @@ name = "background-open-background-folder"
 title = "Open Background Folder"
 keywords = ["Background ›"]
 icon = "folder"
-argv = ["/usr/share/omarchy/bin/omarchy-theme-bg-install"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-theme-bg-install"]
 
 [[commands]]
 name = "background"
@@ -69,7 +69,7 @@ name = "learn-manual"
 title = "Omarchy Manual"
 keywords = ["Learn ›"]
 icon = "book"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-manual"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-manual"]
 
 [[commands]]
 name = "learn"
@@ -103,7 +103,7 @@ name = "system-about"
 title = "About"
 keywords = ["System ›"]
 icon = "questionmark.bubble"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-about"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-about"]
 
 [[commands]]
 name = "system-lock-screen"
@@ -117,7 +117,7 @@ name = "system-screensaver"
 title = "Screensaver"
 keywords = ["System ›"]
 icon = "display"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-screensaver", "force"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-screensaver", "force"]
 
 [[commands]]
 name = "system"
@@ -166,7 +166,7 @@ name = "learn-hyprland-wiki"
 title = "Hyprland Wiki"
 keywords = ["Learn ›"]
 icon = "book"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-webapp", "https://wiki.hypr.land/"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-webapp", "https://wiki.hypr.land/"]
 
 [[commands]]
 name = "setup-config"
@@ -180,77 +180,77 @@ name = "setup-git"
 title = "Set Up Git"
 keywords = ["Setup ›"]
 icon = "arrow.triangle.branch"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-setup-git"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-setup-git"]
 
 [[commands]]
 name = "install-package"
 title = "Install Package"
 keywords = ["Install ›"]
 icon = "shippingbox"
-argv = ["/usr/bin/xdg-terminal-exec", "omarchy-pkg-install"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/bin/xdg-terminal-exec", "omarchy-pkg-install"]
 
 [[commands]]
 name = "install-aur-package"
 title = "Install AUR Package"
 keywords = ["Install ›"]
 icon = "shippingbox"
-argv = ["/usr/bin/xdg-terminal-exec", "omarchy-pkg-aur-install"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/bin/xdg-terminal-exec", "omarchy-pkg-aur-install"]
 
 [[commands]]
 name = "install-web-app"
 title = "Install Web App"
 keywords = ["Install ›"]
 icon = "globe"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-webapp-install"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-webapp-install"]
 
 [[commands]]
 name = "remove-package"
 title = "Remove Package"
 keywords = ["Remove ›"]
 icon = "trash"
-argv = ["/usr/bin/xdg-terminal-exec", "omarchy-pkg-remove"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/bin/xdg-terminal-exec", "omarchy-pkg-remove"]
 
 [[commands]]
 name = "capture-screenshot"
 title = "Screenshot"
 keywords = ["Capture ›"]
 icon = "camera.viewfinder"
-argv = ["/usr/share/omarchy/bin/omarchy-capture-screenshot"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-capture-screenshot"]
 
 [[commands]]
 name = "capture-text"
 title = "Capture Text"
 keywords = ["Capture ›"]
 icon = "text.viewfinder"
-argv = ["/usr/share/omarchy/bin/omarchy-capture-text"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-capture-text"]
 
 [[commands]]
 name = "capture-qr-code"
 title = "Capture QR Code"
 keywords = ["Capture ›"]
 icon = "qrcode.viewfinder"
-argv = ["/usr/share/omarchy/bin/omarchy-capture-qr"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-capture-qr"]
 
 [[commands]]
 name = "capture-pick-color"
 title = "Pick Color"
 keywords = ["Capture ›"]
 icon = "eyedropper.halffull"
-argv = ["/usr/bin/hyprpicker", "-a"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/bin/hyprpicker", "-a"]
 
 [[commands]]
 name = "update-firmware"
 title = "Update Firmware"
 keywords = ["Maintenance ›"]
 icon = "cpu"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update-firmware"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update-firmware"]
 
 [[commands]]
 name = "update-time"
 title = "Update Time"
 keywords = ["Maintenance ›"]
 icon = "clock"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update-time"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-update-time"]
 
 [[commands]]
 name = "update-restart-shell"
@@ -334,18 +334,18 @@ name = "hardware-restart-audio"
 title = "Restart Audio"
 keywords = ["Hardware ›"]
 icon = "speaker.wave.2"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-audio"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-audio"]
 
 [[commands]]
 name = "hardware-restart-bluetooth"
 title = "Restart Bluetooth"
 keywords = ["Hardware ›"]
 icon = "wifi"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-bluetooth"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-bluetooth"]
 
 [[commands]]
 name = "hardware-restart-wifi"
 title = "Restart Wi-Fi"
 keywords = ["Hardware ›"]
 icon = "wifi"
-argv = ["/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-wifi"]
+argv = ["systemd-run", "--user", "--quiet", "--collect", "--", "/usr/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation", "omarchy-restart-wifi"]

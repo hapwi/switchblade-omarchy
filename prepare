@@ -17,8 +17,12 @@ if not os.access(app, os.X_OK):
 if not shutil.which("omarchy"):
     raise SystemExit("Run this from an Omarchy session.")
 
+DETACH_PREFIX = ["systemd-run", "--user", "--quiet", "--collect", "--"]
+
 def local_args(match):
     args = json.loads(match[1])
+    if args[:len(DETACH_PREFIX)] == DETACH_PREFIX:
+        args = args[len(DETACH_PREFIX):]
     if args[0] == "switchblade" and args[1] == "open":
         category = args[2].split("q=")[1].split("%")[0]
         args = [str(dest / "browse"), category]

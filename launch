@@ -1,4 +1,6 @@
 #!/bin/sh
 # Dismiss only the panel, leaving the resident launcher available.
-"$(dirname "$0")/switchblade" hide
-exec "$@"
+"$(dirname "$0")/switchblade" hide >/dev/null 2>&1 || true
+# Detach into a forked session with closed stdio so Switchblade's command timeout
+# does not kill long-running terminals or apps.
+exec setsid -f "$@" </dev/null >/dev/null 2>&1
